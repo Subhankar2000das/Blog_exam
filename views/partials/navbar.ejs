@@ -1,0 +1,148 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" href="/blogs">
+      Blog System
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Left Side -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- All Blogs -->
+        <li class="nav-item">
+          <a class="nav-link" href="/blogs">
+            Blogs
+          </a>
+        </li>
+
+        <% if (currentUser) { %>
+
+          <!-- User Dashboard -->
+          <% if (currentUser.role === "user") { %>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/dashboard">
+                Dashboard
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/profile">
+                Account
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/blogs/create">
+                Create Blog
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/blogs/trash">
+                Trash
+              </a>
+            </li>
+
+          <% } %>
+
+
+          <!-- Admin -->
+          <% if (currentUser.role === "admin") { %>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/dashboard">
+                Dashboard
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/users">
+                Users
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/admin/profile">
+                Account
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/blogs/create">
+                Create Blog
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/blogs/trash">
+                Trash
+              </a>
+            </li>
+
+          <% } %>
+
+        <% } %>
+
+      </ul>
+
+
+      <!-- Right Side -->
+      <ul class="navbar-nav ms-auto">
+
+        <% if (!currentUser) { %>
+
+          <!-- Login -->
+          <li class="nav-item">
+            <a class="btn btn-outline-light me-2" href="/login">
+              Login
+            </a>
+          </li>
+
+          <!-- Register -->
+          <li class="nav-item">
+            <a class="btn btn-primary" href="/register">
+              Register
+            </a>
+          </li>
+
+        <% } else { %>
+
+          <!-- User Name -->
+          <li class="nav-item d-flex align-items-center">
+            <span class="text-white me-3">
+              Hello, <%= currentUser.name %>
+            </span>
+          </li>
+
+          <!-- Logout -->
+          <li class="nav-item">
+            <a class="btn btn-danger" href="/api/auth/logout">
+              Logout
+            </a>
+          </li>
+
+        <% } %>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
